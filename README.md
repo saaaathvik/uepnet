@@ -6,7 +6,7 @@ A self-driving car has to detect objects around it like cars, pedestrians and tr
 
 Early-exit neural networks do this by letting a frame stop at an intermediate layer when the answer is already good enough. But they decide *while* running: every intermediate exit head and confidence check has to be evaluated before the network can stop. UEPNet makes that decision **once, before the backbone runs**. A lightweight Upfront Exit Predictor (UEP) looks at the raw frame, predicts how deep the network needs to go, and only that contiguous part of the backbone is executed.
 
-On autonomous-driving object detection with YOLOv8m on BDD100K, UEPNet cuts **end-to-end latency by 21.9%** while keeping **98% of the baseline model's performance**, with the predictor's cost included.
+On autonomous-driving object detection with YOLOv8m on BDD100K, UEPNet cuts **end-to-end latency by 22.1%** while keeping **98% of the baseline model's performance**, with the predictor's cost included.
 
 <p align="center">
   <a href="assets/demo.mp4"><img src="assets/demo.gif" width="720" alt="UEPNet sample output across driving conditions"></a>
@@ -37,7 +37,7 @@ All exits share the frozen backbone. Exit 2 on YOLOv8m, which branches at layer 
 | Final exit only (baseline) | 17.5 ms |
 | Early exit only | 12.0 ms |
 | UEP alone | 0.75 ms |
-| UEPNet at 98% F1 retention (UEP included in every frame) | **21.9% lower than baseline** |
+| UEPNet at 98% F1 retention (UEP included in every frame) | **22.1% lower than baseline** |
 
 The UEP needs only 0.12 GFLOPs, 0.2% of YOLOv8m's compute. Its cost is recovered as soon as about one frame in five takes the early exit, and larger detectors need even fewer early exits to break even.
 
